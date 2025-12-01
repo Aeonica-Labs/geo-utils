@@ -1,0 +1,59 @@
+{
+  "name": "@aeonica/geo-utils",
+  "version": "0.1.0",
+  "description": "Geodesy utilities for positioning systems - WGS-84 conversions, GDOP, error ellipses, and geometry analysis",
+  "author": "Aeonica Labs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aeonica-Labs/geo-utils"
+  },
+  "keywords": [
+    "geodesy",
+    "geolocation",
+    "wgs84",
+    "ecef",
+    "gdop",
+    "trilateration",
+    "positioning",
+    "gps",
+    "haversine",
+    "coordinates"
+  ],
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "npm run build:esm && npm run build:cjs && npm run build:types",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build:types": "tsc -p tsconfig.types.json",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
